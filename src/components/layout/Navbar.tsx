@@ -112,7 +112,7 @@ export default function Navbar() {
             transition={{ duration: 0.22 }}
             className="absolute inset-x-4 top-[4.6rem] z-50 sm:inset-x-6 lg:hidden"
           >
-            <div className="glass-strong flex flex-col gap-1 rounded-3xl p-3.5 shadow-2xl">
+            <div className="flex flex-col gap-1 rounded-3xl border border-champagne/20 bg-bg/95 p-3.5 shadow-2xl backdrop-blur-2xl">
               {nav.map((item) => {
                 const isActive =
                   item.href === "/"

@@ -55,9 +55,12 @@ export const metadata: Metadata = {
   title: `${brand.name} — Digital Design & Engineering Studio`,
   description: brand.tagline,
   icons: {
-    icon: "/brand/logo.png",
-    shortcut: "/brand/logo.png",
-    apple: "/brand/logo.png",
+    icon: [
+      { url: "/brand/logo.svg?v=2", type: "image/svg+xml" },
+      { url: "/brand/logo.png?v=2", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/brand/logo.png?v=2",
+    apple: "/brand/logo.png?v=2",
   },
   openGraph: {
     title: `${brand.name} — Digital Design & Engineering Studio`,
