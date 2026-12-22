@@ -1,234 +1,173 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, ArrowDown, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { hero } from "@/constants/site";
-
-/** Canvas-based interactive connection particle background */
-function HeroCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      r: number;
-    }> = [];
-
-    // Scale number of particles based on screen width
-    const numParticles = Math.min(Math.floor(width / 22), 70);
-
-    for (let i = 0; i < numParticles; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 2 + 1,
-      });
-    }
-
-    const onResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener("resize", onResize);
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      
-      const isDark = document.documentElement.classList.contains("dark");
-      // Use blue theme color: rgb(59, 130, 246)
-      const baseColor = "59, 130, 246";
-
-      // Draw and update particles
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${baseColor}, ${isDark ? 0.35 : 0.55})`;
-        ctx.fill();
-      });
-
-      // Connect close particles
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(${baseColor}, ${(1 - dist / 130) * 0.16})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      window.removeEventListener("resize", onResize);
-      cancelAnimationFrame(animationId);
-    };
-  }, []);
-
-  return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none opacity-80 z-0" />;
-}
+import { hero, liveProjects, stats } from "@/constants/site";
 
 export default function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Mouse-follow background glow
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const bx = useSpring(mx, { stiffness: 40, damping: 22 });
-  const by = useSpring(my, { stiffness: 40, damping: 22 });
-
-  // Parallax scrolling layout effects
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const yText = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      mx.set(e.clientX - window.innerWidth / 2);
-      my.set(e.clientY - window.innerHeight / 2);
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [mx, my]);
-
   const container = {
     hidden: {},
-    show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+    show: { transition: { staggerChildren: 0.09, delayChildren: 0.06 } },
   };
   const item = {
-    hidden: { opacity: 0, y: 25 },
+    hidden: { opacity: 0, y: 22 },
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
     },
   };
 
   return (
-    <section
-      ref={ref}
-      className="relative flex min-h-[90svh] flex-col items-center justify-center overflow-hidden bg-grid px-6 pt-24 pb-12 z-10"
-    >
-      {/* Background Interactive Canvas */}
-      <HeroCanvas />
-
-      {/* Ambient gradient blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        <motion.div
-          style={{ x: bx, y: by }}
-          className="absolute left-1/2 top-1/3 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[150px]"
-        />
-        <div className="animate-pulse-slow absolute -left-20 top-1/4 h-80 w-80 rounded-full bg-accent-deep/10 blur-[130px]" />
-        <div className="animate-pulse-slow absolute -right-10 bottom-1/4 h-80 w-80 rounded-full bg-accent-soft/10 blur-[130px]" />
+    <section className="relative overflow-hidden px-6 pb-20 pt-32 md:pb-28 md:pt-40">
+      {/* Serene drifting emerald + champagne aurora mesh */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="animate-aurora absolute -top-24 left-[12%] h-[34rem] w-[34rem] rounded-full bg-emerald-400/[0.16] blur-[130px] dark:bg-emerald-400/[0.14]" />
+        <div className="animate-aurora absolute right-[8%] top-[10%] h-[30rem] w-[30rem] rounded-full bg-[#E8C98E]/[0.18] blur-[140px] dark:bg-[#E8C98E]/[0.11] [animation-delay:3s]" />
+        <div className="absolute inset-x-0 bottom-0 h-[24rem] bg-gradient-to-t from-bg via-bg/40 to-transparent" />
       </div>
 
-      {/* Radial overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgb(var(--bg))_90%)] z-0" />
+      {/* Subtle architectural lattice fading softly */}
+      <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_55%_at_50%_20%,#000_25%,transparent_100%)]" />
 
-      <motion.div
-        style={{ y: yText, opacity }}
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 flex max-w-4xl flex-col items-center text-center mt-6"
-      >
-        <motion.span
-          variants={item}
-          className="mb-6 inline-flex max-w-[95vw] items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-center text-[10px] font-bold tracking-wider text-accent uppercase backdrop-blur-sm sm:mb-8 sm:text-xs"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-accent" />
-          {hero.badge}
-        </motion.span>
-
-        {/* 100% crawlable, responsive 2-line heading with sparse orange accent */}
-        <motion.h1 
-          variants={item}
-          className="font-display text-3xl font-black leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-[4.25rem] max-w-3xl text-fg"
-        >
-          We Build Premium Digital <span className="text-gradient-accent">Experiences.</span>
-        </motion.h1>
-
-        {/* Static, high-converting copy - no typing layout shift */}
-        <motion.p
-          variants={item}
-          className="mt-6 max-w-2xl text-sm leading-relaxed text-fg/55 sm:text-base md:text-lg font-medium"
-        >
-          {hero.subtitle}
-        </motion.p>
-
-        {/* Action triggers clearly visible above the fold */}
+      <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
-          variants={item}
-          className="mt-8 flex flex-col items-center gap-4 sm:flex-row w-full sm:w-auto"
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="flex flex-col items-center text-center"
         >
-          <MagneticButton href="/contact" variant="primary" className="w-full sm:w-auto shadow-[0_0_25px_rgba(59,130,246,0.15)] hover:shadow-[0_0_35px_rgba(59,130,246,0.3)] transition-shadow duration-300">
-            Start a project <ArrowUpRight className="h-4 w-4" />
-          </MagneticButton>
-          <MagneticButton href="/work" variant="ghost" className="w-full sm:w-auto hover:bg-accent/10 hover:text-accent transition-colors duration-300">
-            View our work <ArrowDown className="h-3.5 w-3.5" />
-          </MagneticButton>
-        </motion.div>
+          {/* Delicate champagne eyebrow pill */}
+          <motion.div
+            variants={item}
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-champagne/35 bg-surface/65 px-4 py-1.5 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(232,201,142,0.35)]"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-champagne-deep dark:text-champagne" />
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-fg/80">
+              Digital Design &amp; Engineering Studio · Indore &amp; Global
+            </span>
+          </motion.div>
 
-        {/* Trust building metrics row */}
-        <motion.div
-          variants={item}
-          className="mt-12 w-full max-w-2xl border-t border-fg/10 pt-6 z-10"
-        >
-          <div className="flex flex-col sm:flex-row items-center justify-around gap-y-4 gap-x-6 text-center text-sm font-bold uppercase tracking-wider text-fg/60">
-            <div>
-              <span className="block text-2xl font-black text-accent leading-none">15+</span>
-              <span className="text-[10px] text-fg/40 tracking-widest mt-1 block">Projects Shipped</span>
-            </div>
-            <div className="h-8 w-px bg-fg/10 hidden sm:block" />
-            <div>
-              <span className="block text-2xl font-black text-accent leading-none">2+</span>
-              <span className="text-[10px] text-fg/40 tracking-widest mt-1 block">Startups Built</span>
-            </div>
-            <div className="h-8 w-px bg-fg/10 hidden sm:block" />
-            <div>
-              <span className="block text-2xl font-black text-accent leading-none">100%</span>
-              <span className="text-[10px] text-fg/40 tracking-widest mt-1 block">Client Satisfaction</span>
-            </div>
-          </div>
-        </motion.div>
+          {/* Poetic Sans + Italic Instrument Serif Headline */}
+          <motion.h1
+            variants={item}
+            className="max-w-4xl font-sans text-[2.85rem] font-bold leading-[1.03] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[5rem]"
+          >
+            Crafting digital{" "}
+            <span className="font-serif text-[1.08em] font-normal italic text-gradient-accent pr-1">
+              experiences
+            </span>
+            <br className="hidden sm:block" /> that feel effortless.
+          </motion.h1>
 
-      </motion.div>
+          {/* Calm readable subtitle */}
+          <motion.p
+            variants={item}
+            className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-[18px]"
+          >
+            {hero.subtitle}
+          </motion.p>
+
+          {/* Dual luxurious pill CTAs */}
+          <motion.div
+            variants={item}
+            className="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
+          >
+            <MagneticButton
+              href="/contact"
+              variant="primary"
+              className="w-full sm:w-auto px-7"
+            >
+              Start a Project
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </MagneticButton>
+            <MagneticButton
+              href="/work"
+              variant="ghost"
+              className="w-full sm:w-auto px-7"
+            >
+              Explore Our Work
+            </MagneticButton>
+          </motion.div>
+
+          {/* Sculptural Beveled Glass Showcase Stage */}
+          <motion.div
+            variants={item}
+            className="glass-strong card-sheen relative mt-16 w-full rounded-[2rem] p-4 sm:p-6"
+          >
+            {/* Top ambient inner gleam */}
+            <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-accent/15 blur-[90px]" />
+
+            <div className="relative z-10 grid gap-4 md:grid-cols-2 md:gap-5">
+              {liveProjects.map((project, idx) => (
+                <Link
+                  key={project.slug}
+                  href={`/work/${project.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-fg/10 bg-bg/55 p-2.5 text-left transition-all duration-500 hover:-translate-y-1 hover:border-champagne/45 hover:shadow-[0_24px_60px_-24px_rgba(52,211,153,0.28)]"
+                >
+                  {/* Browser frame top bar */}
+                  <div className="mb-2 flex items-center justify-between px-2 py-0.5">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-medium text-champagne-deep dark:text-champagne">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-xs font-semibold text-fg">
+                        {project.title}
+                      </span>
+                      <span className="hidden font-mono text-[10px] text-muted sm:inline">
+                        · {project.category}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      Live
+                    </span>
+                  </div>
+
+                  {/* Uncropped live screenshot viewport */}
+                  <div className="relative aspect-[1918/872] overflow-hidden rounded-xl border border-fg/[0.08] bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.cover}
+                      alt={`${project.title} built by TheA21`}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#061210]/85 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="text-xs font-medium text-[#F4F2EB]">
+                        {project.oneLiner}
+                      </span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-accent to-champagne text-[#061210]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* Integrated serene studio stats strip */}
+            <div className="relative z-10 mt-5 grid grid-cols-2 gap-4 rounded-2xl border border-fg/[0.07] bg-bg/45 px-5 py-4 sm:grid-cols-4">
+              {stats.map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  className={`flex flex-col items-center justify-center ${
+                    idx > 0 ? "sm:border-l sm:border-fg/[0.08]" : ""
+                  }`}
+                >
+                  <span className="font-sans text-2xl font-bold tracking-tight text-gradient-accent">
+                    {stat.value}
+                  </span>
+                  <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

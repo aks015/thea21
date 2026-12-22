@@ -75,7 +75,7 @@ export default function BlogListingPage() {
             {blogPosts.map((post) => (
               <article
                 key={post.slug}
-                className="group flex flex-col rounded-3xl p-6 glass border-fg/10 hover:border-accent/40 hover:shadow-[0_20px_45px_rgba(255,77,0,0.06)] transition-all duration-300"
+                className="group flex flex-col rounded-3xl p-6 glass border-fg/10 hover:border-accent/50 transition-all duration-300"
               >
                 {/* Visual Accent Box */}
                 <div className="relative aspect-[16/9] w-full rounded-2xl bg-gradient-to-br from-accent/20 to-accent-deep/5 overflow-hidden flex items-center justify-center p-4 border border-fg/5">

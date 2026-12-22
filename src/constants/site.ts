@@ -251,49 +251,22 @@ export const promises = [
 export const testimonials = [
   {
     quote: "TheA21 built a fast, seamless platform for TopNotes. It has resolved our student performance tracking and notes hosting effortlessly.",
-    name: "Akshat Nigam",
-    role: "Co-founder, TopNotes",
+    name: "TopNotes Team",
+    role: "EdTech Platform",
     avatar: ""
   },
   {
     quote: "PrepMeet's user interface is super slick and performs amazingly. Our booking system works like a charm. Highly recommend the team!",
-    name: "Aman Singh Tomar",
-    role: "Co-founder, PrepMeet",
+    name: "PrepMeet Team",
+    role: "Mentorship Platform",
     avatar: ""
   },
   {
     quote: "We needed a landing page that converted. TheA21 delivered in record time. Our signup rates went from 2.5% to 6.8% in the first week.",
     name: "Nikhil Gupta",
-    role: "Founder, Savory Labs",
+    role: "Savory Labs",
     avatar: ""
   }
-];
-
-export const founders = [
-  {
-    name: "Aman Singh Tomar",
-    role: "Co-founder — CTO",
-    bio: "Designs and builds the product experience.",
-    photo:
-      "https://res.cloudinary.com/dttwefsmg/image/upload/c_fill,w_400,h_400,q_auto,f_auto/v1781592825/topnotes/profiles/nn4ugaa5pqtj9j4zywws.png",
-    linkedin: "https://www.linkedin.com/in/aman-singh-tomar-370463170/",
-  },
-  {
-    name: "Akshat Nigam",
-    role: "Co-founder — CEO",
-    bio: "Builds and runs the platform.",
-    photo:
-      "https://res.cloudinary.com/dttwefsmg/image/upload/c_fill,w_400,h_400,q_auto,f_auto/v1781592719/topnotes/profiles/nz6adnj8aavyos1wpzc9.jpg",
-    linkedin: "https://www.linkedin.com/in/akshat-nigam-769669229",
-  },
-  {
-    name: "Abhay Singh",
-    role: "Co-founder — COO",
-    bio: "Chief Operating Officer.",
-    photo:
-      "https://res.cloudinary.com/dttwefsmg/image/upload/c_fill,w_400,h_400,q_auto,f_auto/v1781593052/topnotes/profiles/a5bz7abvhs4jxooc7yog.jpg",
-    linkedin: "https://www.linkedin.com/in/abhay-singh-978366221",
-  },
 ];
 
 export const faqs = [
@@ -303,7 +276,7 @@ export const faqs = [
   },
   {
     q: "How much does a website cost in India in 2026?",
-    a: "Every project is custom. Our starter packages begin at ₹15,000, and our multi-page growth projects typically start at ₹40,000.",
+    a: "Every project is custom-built. High-converting landing pages start at ₹25,000, full multi-page business websites start at ₹65,000, and custom e-commerce stores or web applications begin at ₹1,50,000+ depending on scope (excluding domain, hosting, and applicable GST).",
   },
   {
     q: "Do you provide ongoing maintenance?",
@@ -322,53 +295,53 @@ export const faqs = [
 export const packages = [
   {
     name: "Starter",
-    price: "₹15,000",
+    price: "₹25,000",
     priceNote: "starting at",
-    tagline: "A sharp one-page site to get you live fast.",
+    tagline: "A custom, high-converting landing page built to launch fast.",
     features: [
-      "Single-page website",
-      "Mobile responsive",
-      "Contact / lead form",
-      "Basic SEO setup",
-      "Delivered in 3–5 days",
+      "Custom single-page design",
+      "Mobile & tablet responsive",
+      "Lead capture / WhatsApp form",
+      "Core Web Vitals & basic SEO",
+      "Delivered in 5–7 days",
     ],
     cta: "Start with Starter",
     highlighted: false,
   },
   {
     name: "Growth",
-    price: "₹40,000",
+    price: "₹65,000",
     priceNote: "starting at",
-    tagline: "A full multi-page site built to convert and scale.",
+    tagline: "A bespoke multi-page website engineered to convert and scale.",
     features: [
-      "Up to 6 pages",
-      "Premium custom design",
-      "Animations & interactions",
-      "SEO + analytics setup",
-      "CMS / easy content edits",
-      "Priority support",
+      "Up to 6 custom pages",
+      "Bespoke UI/UX & brand styling",
+      "Smooth animations & interactions",
+      "Technical SEO + GA4 analytics",
+      "CMS for easy content edits",
+      "30 days priority support",
     ],
     cta: "Choose Growth",
     highlighted: true,
   },
   {
     name: "Custom",
-    price: "Let's talk",
-    priceNote: "tailored",
-    tagline: "Web apps, ecommerce or anything ambitious.",
+    price: "₹1,50,000+",
+    priceNote: "starting at",
+    tagline: "E-commerce stores, SaaS dashboards, or full-stack web apps.",
     features: [
-      "Web apps & dashboards",
-      "Ecommerce / payments",
-      "Custom integrations",
-      "Scalable architecture",
-      "Ongoing maintenance",
+      "Custom web apps & admin panels",
+      "E-commerce & Razorpay / Stripe",
+      "Auth, APIs & cloud architecture",
+      "Security & performance audits",
+      "Dedicated milestone delivery",
     ],
-    cta: "Request a quote",
+    cta: "Request a Quote",
     highlighted: false,
   },
 ] as const;
 
-export const budgets = ["< ₹25k", "₹25k – ₹50k", "₹50k – ₹1L", "₹1L+"];
+export const budgets = ["₹25k – ₹50k", "₹50k – ₹1L", "₹1L – ₹2.5L", "₹2.5L+"];
 
 export const projectTypes = [
   "Website",

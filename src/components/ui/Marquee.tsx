@@ -12,14 +12,13 @@ export default function Marquee({ items, reverse, className }: Props) {
     <div
       className={cn(
         "group relative flex w-full overflow-hidden",
-        // edge fade mask
-        "[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]",
+        "[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]",
         className
       )}
     >
       <div
         className={cn(
-          "flex shrink-0 items-center gap-4 pr-4",
+          "flex shrink-0 items-center gap-3 pr-3",
           reverse ? "animate-marquee-reverse" : "animate-marquee",
           "group-hover:[animation-play-state:paused]"
         )}
@@ -27,9 +26,9 @@ export default function Marquee({ items, reverse, className }: Props) {
         {doubled.map((item, i) => (
           <span
             key={i}
-            className="glass inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-5 py-2.5 text-base font-medium text-fg/80"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-fg/[0.08] bg-surface/70 px-4 py-2 font-mono text-xs font-medium tracking-wide text-fg/75 transition-colors hover:border-accent/40 hover:text-accent-soft"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
             {item}
           </span>
         ))}

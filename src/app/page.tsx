@@ -6,23 +6,18 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 import Hero from "@/components/sections/Hero";
+import TechStack from "@/components/sections/TechStack";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Work from "@/components/sections/Work";
 import CTABanner from "@/components/sections/CTABanner";
 import Process from "@/components/sections/Process";
-import TechStack from "@/components/sections/TechStack";
 import WhyUs from "@/components/sections/WhyUs";
 import Promise from "@/components/sections/Promise";
 import Packages from "@/components/sections/Packages";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
-import Founders from "@/components/sections/Founders";
 import Contact from "@/components/sections/Contact";
-
-// Subtle raised tone applied to alternating sections so the dark page reads as
-// distinct bands instead of one continuous surface (visual rhythm).
-const band = "bg-surface/30";
 
 export default function Home() {
   return (
@@ -33,31 +28,36 @@ export default function Home() {
       <Navbar />
       <main className="relative">
         <Hero />
-        <div className={band}>
-          <About />
+        <TechStack compact />
+        <About />
+        <div className="section-divider bg-surface/35">
+          <Services />
         </div>
-        <Services />
-        <div className={band}>
+        <div className="section-divider">
           <Work limit={4} />
         </div>
         <CTABanner />
-        <div className={band}>
+        <div className="section-divider bg-surface/35">
           <Process />
         </div>
-        <TechStack />
-        <div className={band}>
+        <div className="section-divider">
           <WhyUs />
         </div>
-        <Promise />
-        <div className={band}>
+        <div className="section-divider bg-surface/35">
+          <Promise />
+        </div>
+        <div className="section-divider">
           <Packages />
         </div>
-        <Testimonials />
-        <div className={band}>
+        <div className="section-divider bg-surface/35">
+          <Testimonials />
+        </div>
+        <div className="section-divider">
           <FAQ />
         </div>
-        <Founders />
-        <Contact />
+        <div className="section-divider bg-surface/35">
+          <Contact />
+        </div>
       </main>
       <Footer />
     </SmoothScroll>

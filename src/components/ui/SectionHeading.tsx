@@ -20,18 +20,18 @@ export default function SectionHeading({
     <div
       className={cn(
         "flex flex-col gap-4",
-        center && "items-center text-center",
+        center ? "items-center text-center" : "items-start text-left",
         className
       )}
     >
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-accent-soft">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-champagne/30 bg-champagne/[0.08] px-4 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-champagne-deep dark:text-champagne">
+          <span className="text-[9px]">✦</span>
           {eyebrow}
         </span>
       </Reveal>
       <Reveal delay={0.05}>
-        <h2 className="font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl text-gradient">
+        <h2 className="font-sans text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-fg sm:text-5xl md:text-[3.35rem]">
           {title}
         </h2>
       </Reveal>
@@ -39,7 +39,7 @@ export default function SectionHeading({
         <Reveal delay={0.1}>
           <p
             className={cn(
-              "max-w-2xl text-base leading-relaxed text-fg/55 sm:text-lg",
+              "max-w-2xl text-[15px] leading-relaxed text-muted sm:text-[17px]",
               center && "mx-auto"
             )}
           >

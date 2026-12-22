@@ -16,18 +16,18 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Looking to build a website for your business in India? Learn about the cost factors, platforms, hidden fees, and pricing models for website design in 2026.",
     date: "July 1, 2026",
     readTime: "8 min read",
-    author: "Akshat Nigam",
+    author: "TheA21 Studio",
     tags: ["Pricing", "Web Development", "Startups"],
     content: `
       <h2>Introduction: The Cost of Building a Website in India in 2026</h2>
       <p>In 2026, a website is no longer just a digital business card. It is the cornerstone of your business operations, the primary engine of customer trust, and a critical channel for client acquisition. If your business is located in Indore, Bhopal, Bangalore, Mumbai, or anywhere in India, building a website is one of the most critical investments you will make. But how much should you actually pay for it?</p>
-      <p>The short answer is: <strong>It depends.</strong> A website can cost anywhere from ₹15,000 for a clean, single-page landing page to ₹3,00,000+ for a complex web application or a custom e-commerce portal. The final price tag depends on factors such as functionality, complexity, design exclusivity, performance optimization, and content requirements.</p>
+      <p>The short answer is: <strong>It depends.</strong> A website from a boutique custom-code agency in India typically costs anywhere from ₹25,000 for a high-converting landing page to ₹5,00,000+ for a custom web application or full-scale e-commerce platform. The final price tag depends on functionality, design exclusivity, performance optimization, and content requirements.</p>
       <p>This comprehensive guide breaks down every aspect of website design cost in India, helping startups, SMEs, and enterprise brands make an informed decision without falling for hidden fees or low-quality templates.</p>
 
       <h2>1. Breakdown of Website Cost by Project Type</h2>
       <p>To help you understand the landscape, let's categorize website design costs based on project scope, pages, and architectural needs:</p>
       
-      <h3>A. Single-Page Landing Pages (₹15,000 – ₹25,000)</h3>
+      <h3>A. Single-Page Landing Pages (₹25,000 – ₹40,000)</h3>
       <p>A single-page website, often called a landing page, is designed for one primary goal: conversion. It is ideal for local businesses, independent service providers, Google/Facebook ad campaigns, and product launches. It features a hero banner, a features grid, testimonials, and a lead capture form.</p>
       <ul>
         <li><strong>Timeline:</strong> 3 – 5 days</li>
@@ -35,7 +35,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Key Focus:</strong> Speed, mobile responsiveness, and clean copywriting</li>
       </ul>
 
-      <h3>B. Small Business Multi-Page Websites (₹30,000 – ₹60,000)</h3>
+      <h3>B. Small Business Multi-Page Websites (₹50,000 – ₹90,000)</h3>
       <p>This is the standard multi-page website (typically 5 to 10 pages) built to represent a professional business or service provider (such as healthcare clinics, law firms, consulting agencies, or real estate brokers). It usually includes Home, Services, About Us, Case Studies/Work, Blog, and Contact pages.</p>
       <ul>
         <li><strong>Timeline:</strong> 1 – 2 weeks</li>
@@ -43,7 +43,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Key Focus:</strong> Basic SEO, consistent typography, layout hierarchy, and service breakdowns</li>
       </ul>
 
-      <h3>C. E-commerce Websites (₹50,000 – ₹1,20,000+)</h3>
+      <h3>C. E-commerce Websites (₹1,20,000 – ₹3,50,000+)</h3>
       <p>If you want to sell products directly online, you need a dynamic, secure, and fast e-commerce website. This category includes product listings, dynamic search filters, shopping carts, secure payment gateways (Stripe, Razorpay, or PayPal), order management panels, and transactional email systems.</p>
       <ul>
         <li><strong>Timeline:</strong> 2 – 4 weeks</li>
@@ -51,7 +51,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Key Focus:</strong> High security, conversion speed, schema markup, and smooth navigation flow</li>
       </ul>
 
-      <h3>D. Custom Web Applications & Dashboards (₹1,00,000 – ₹3,00,000+)</h3>
+      <h3>D. Custom Web Applications & Dashboards (₹1,80,000 – ₹10,00,000+)</h3>
       <p>For custom startups, SaaS portals, marketplace platforms, or internal enterprise dashboards, a standard CMS won't cut it. You need custom software built on modern technologies like Next.js, React, Node.js, and databases (MongoDB/PostgreSQL) that can handle user auth, roles, complex logic, and external API integrations.</p>
       <ul>
         <li><strong>Timeline:</strong> 4 – 8+ weeks</li>
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Confused between a full website and a landing page? Read this detailed analysis to choose the right strategy for your business goals and marketing budget.",
     date: "June 25, 2026",
     readTime: "7 min read",
-    author: "Aman Singh Tomar",
+    author: "TheA21 Studio",
     tags: ["Marketing", "Web Design", "Conversions"],
     content: `
       <h2>Introduction: The Battle of Digital Assets</h2>
@@ -222,7 +222,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Discover the design and development choices behind TopNotes, an EdTech notes marketplace built by TheA21, optimizing loading speed and file hosting.",
     date: "June 18, 2026",
     readTime: "9 min read",
-    author: "Abhay Singh",
+    author: "TheA21 Studio",
     tags: ["Case Study", "EdTech", "Full Stack"],
     content: `
       <h2>The Challenge: Scattered and Untrustworthy Academic Notes</h2>
@@ -275,7 +275,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Is your website actually helping your business grow? Check for these 5 critical warning signs that indicate your website is driving potential customers away.",
     date: "June 10, 2026",
     readTime: "6 min read",
-    author: "Akshat Nigam",
+    author: "TheA21 Studio",
     tags: ["SEO", "UX Design", "Business"],
     content: `
       <h2>Introduction: The Silent Business Killer</h2>
@@ -314,7 +314,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "A realistic roadmap for startups in India to plan their web development budget. Learn how to allocate funds across hosting, design, SEO, and tools.",
     date: "June 05, 2026",
     readTime: "7 min read",
-    author: "Abhay Singh",
+    author: "TheA21 Studio",
     tags: ["Startups", "Pricing", "Strategy"],
     content: `
       <h2>Introduction: The Startup Budgeting Dilemma</h2>
@@ -324,7 +324,7 @@ export const blogPosts: BlogPost[] = [
       <h2>1. The Startup Website Budgeting Blueprint</h2>
       <p>Startup website budgets typically fall into three distinct tiers depending on product requirements and growth stage:</p>
       
-      <h3>Tier A: The Validation Stage (₹15,000 – ₹30,000)</h3>
+      <h3>Tier A: The Validation Stage (₹25,000 – ₹45,000)</h3>
       <p>At this stage, you need to validate your product-market fit or collect early signups for a waitlist. You need a fast, single-page landing page with a clear value proposition, an explainer section, and an email capture form.</p>
       <ul>
         <li><strong>Timeline:</strong> 3 – 6 days</li>
@@ -332,7 +332,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Focus:</strong> Minimal setup cost, message testing, and fast deployment</li>
       </ul>
 
-      <h3>Tier B: The Launch Stage (₹40,000 – ₹80,000)</h3>
+      <h3>Tier B: The Launch Stage (₹65,000 – ₹1,20,000)</h3>
       <p>Once validated, you need a full professional presence. This calls for a multi-page setup containing Home, Product/Services, Company, Careers, and Blog pages to establish authority and start ranking on search engines.</p>
       <ul>
         <li><strong>Timeline:</strong> 2 – 3 weeks</li>
@@ -340,7 +340,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Focus:</strong> Content expansion, search keywords, team profiles, and brand trust</li>
       </ul>
 
-      <h3>Tier C: The Custom Product Stage (₹1,00,000+)</h3>
+      <h3>Tier C: The Custom Product Stage (₹1,50,000+)</h3>
       <p>If your startup's core offering is a software application—such as a fintech portal, booking platform, or EdTech marketplace (like TopNotes)—you need custom full-stack web development with secure databases, user dashboards, and custom business logic.</p>
       <ul>
         <li><strong>Timeline:</strong> 4 – 8+ weeks</li>

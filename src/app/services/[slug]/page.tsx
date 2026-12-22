@@ -50,6 +50,17 @@ export default async function ServiceDetailPage({ params }: Props) {
   // Load matching icon dynamically
   const Icon = (Icons[service.icon as keyof typeof Icons] || Icons.Sparkles) as React.ComponentType<{ className?: string }>;
 
+  const pricingBySlug: Record<string, { price: string; timeline: string }> = {
+    "landing-pages": { price: "₹25,000+", timeline: "5 – 7 Days" },
+    "website-design": { price: "₹65,000+", timeline: "2 – 3 Weeks" },
+    "ecommerce-development": { price: "₹1,20,000+", timeline: "3 – 5 Weeks" },
+    "web-apps": { price: "₹1,80,000+", timeline: "4 – 8 Weeks" },
+  };
+  const serviceMeta = pricingBySlug[service.slug] ?? {
+    price: "₹25,000+",
+    timeline: "1 – 4 Weeks",
+  };
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -177,11 +188,11 @@ export default async function ServiceDetailPage({ params }: Props) {
               <div className="flex flex-col gap-3 font-semibold">
                 <div className="flex items-center justify-between text-xs text-fg/40 uppercase tracking-wider border-b border-fg/5 pb-2">
                   <span>Starting at</span>
-                  <span className="text-accent text-sm font-bold">₹15,000</span>
+                  <span className="text-accent text-sm font-bold">{serviceMeta.price}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-fg/40 uppercase tracking-wider border-b border-fg/5 pb-2">
                   <span>Timeline</span>
-                  <span className="text-fg text-sm">3 - 14 Days</span>
+                  <span className="text-fg text-sm">{serviceMeta.timeline}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-fg/40 uppercase tracking-wider pb-2">
                   <span>Locations served</span>
@@ -201,7 +212,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               Ready to launch your project?
             </h2>
             <p className="text-sm leading-relaxed text-fg/55 max-w-md">
-              Book a call with Aman, Akshat, or Abhay to align on design scope, hosting platforms, and core SEO strategies.
+              Book a call with the TheA21 team to align on design scope, hosting platforms, and core SEO strategies.
             </p>
             <MagneticButton href="/contact" variant="primary">
               Book a call today

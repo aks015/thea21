@@ -184,7 +184,7 @@ export default async function BlogPostDetailPage({ params }: Props) {
                 Need a high-performing digital presence?
               </h3>
               <p className="text-sm text-fg/55 max-w-sm">
-                Get custom Next.js websites and app development. Discuss your requirements with Akshat, Abhay, or Aman.
+                Get custom Next.js websites and app development. Discuss your requirements with the TheA21 team.
               </p>
               <MagneticButton href="/contact" variant="primary">
                 Book a Free Discovery Call

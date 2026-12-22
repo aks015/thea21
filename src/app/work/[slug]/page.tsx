@@ -187,7 +187,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               {/* Stack Card */}
               <div className="glass-strong rounded-3xl p-6 border border-accent/20 flex flex-col gap-5">
                 <h3 className="flex items-center gap-2 font-display text-base font-bold text-fg">
-                  <Code className="h-4.5 w-4.5 text-accent" /> Tech Stack
+                  <Code className="h-4 w-4 text-accent" /> Tech Stack
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((t) => (

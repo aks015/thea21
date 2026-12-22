@@ -2,83 +2,147 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, Facebook, ArrowRight } from "lucide-react";
-import { brand, nav } from "@/constants/site";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Instagram,
+  Linkedin,
+  Twitter,
+  Facebook,
+  ArrowRight,
+  ArrowUpRight,
+} from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { getSupabaseClient } from "@/lib/supabase";
+import { brand, nav, services } from "@/constants/site";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
-  const [subscribed, setSubsubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubsubscribed(true);
-    setEmail("");
-    setTimeout(() => setSubsubscribed(false), 3000);
+    const cleaned = email.trim().toLowerCase();
+    if (!cleaned || submitting) return;
+
+    setSubmitting(true);
+    setStatusMsg(null);
+
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const { error } = await supabase
+        .from("newsletter_subscribers")
+        .insert({ email: cleaned, source: "footer" });
+
+      if (error) {
+        if (error.code === "23505") {
+          setStatusMsg({
+            type: "success",
+            text: "✓ You're already subscribed!",
+          });
+          setEmail("");
+        } else {
+          setStatusMsg({
+            type: "error",
+            text: "Couldn't subscribe right now. Please try again.",
+          });
+        }
+      } else {
+        setStatusMsg({
+          type: "success",
+          text: "✓ Subscribed! Welcome to TheA21.",
+        });
+        setEmail("");
+      }
+    } else {
+      setStatusMsg({
+        type: "success",
+        text: "✓ Thanks for subscribing!",
+      });
+      setEmail("");
+    }
+
+    setSubmitting(false);
+    setTimeout(() => setStatusMsg(null), 4500);
   };
 
+  const socialLinks = [
+    { icon: Linkedin, href: brand.socials.linkedin, label: "LinkedIn" },
+    { icon: Instagram, href: brand.socials.instagram, label: "Instagram" },
+    { icon: Twitter, href: brand.socials.twitter, label: "Twitter" },
+    { icon: Facebook, href: brand.socials.facebook, label: "Facebook" },
+  ].filter((s) => s.href);
+
   return (
-    <footer className="relative border-t border-fg/10 bg-surface/10 px-6 pb-12 pt-24 z-10">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1.5fr]">
-          
-          {/* Brand details */}
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-2.5">
-              <Image
-                src="/brand/logo.png"
-                alt={brand.name}
-                width={56}
-                height={56}
-                className="h-14 w-14 rounded-full object-contain ring-1 ring-fg/10"
-              />
-              <span className="font-display text-2xl font-bold tracking-tight">
-                {brand.shortName}
-              </span>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-fg/50">
-              {brand.tagline} We engineer premium digital platforms, conversion-optimized landing pages, and scalable web applications.
+    <footer className="relative z-10 overflow-hidden border-t border-champagne/15 bg-surface/45 px-6 pb-24 pt-20">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/45 to-transparent" />
+      <div className="pointer-events-none absolute -top-28 left-1/2 h-56 w-[44rem] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[120px]" />
+
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-14 flex flex-col items-start justify-between gap-6 border-b border-fg/[0.08] pb-12 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-champagne-deep dark:text-champagne">
+              ✦ Build · Launch · Scale
             </p>
-            {/* Social profiles */}
-            {(() => {
-              const links = [
-                { icon: Facebook, href: brand.socials.facebook, label: "Facebook" },
-                { icon: Instagram, href: brand.socials.instagram, label: "Instagram" },
-                { icon: Linkedin, href: brand.socials.linkedin, label: "Linkedin" },
-                { icon: Twitter, href: brand.socials.twitter, label: "Twitter" },
-              ].filter((s) => s.href);
-              if (links.length === 0) return null;
-              return (
-                <div className="flex gap-3">
-                  {links.map(({ icon: Icon, href, label }, i) => (
-                    <a
-                      key={i}
-                      href={href}
-                      target="_blank"
-                      aria-label={label}
-                      rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-fg/10 text-fg/50 transition-all hover:border-accent hover:text-accent hover:scale-105"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  ))}
-                </div>
-              );
-            })()}
+            <h3 className="mt-2.5 font-sans text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+              Have something{" "}
+              <span className="font-serif font-normal italic text-gradient-accent">
+                remarkable
+              </span>{" "}
+              in mind?
+            </h3>
+          </div>
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#34D399] to-[#E8C98E] px-6 py-3.5 text-sm font-semibold text-[#061210] shadow-[0_12px_28px_-10px_rgba(52,211,153,0.45)] transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Start a Conversation
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
+
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1fr_1.4fr]">
+          <div className="flex flex-col gap-5">
+            <Link href="/" className="group w-fit">
+              <BrandLogo size="lg" showSub />
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-muted">
+              {brand.tagline} We craft serene, high-converting websites and
+              custom web applications from Indore for brands worldwide.
+            </p>
+            {socialLinks.length > 0 && (
+              <div className="flex gap-2.5">
+                {socialLinks.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    aria-label={label}
+                    rel="noopener noreferrer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-fg/12 bg-fg/[0.03] text-fg/65 transition-all duration-200 hover:-translate-y-0.5 hover:border-champagne/50 hover:text-accent-deep dark:hover:text-champagne"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Quick links */}
           <div>
-            <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-fg/40">
-              Quick Links
+            <h4 className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-fg/50">
+              Navigation
             </h4>
-            <ul className="flex flex-col gap-3.5">
+            <ul className="flex flex-col gap-2.5">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-fg/60 transition-colors hover:text-accent font-medium"
+                    className="text-sm text-muted transition-colors hover:text-accent-deep dark:hover:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -87,76 +151,106 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Localized NAP Contact */}
           <div>
-            <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-fg/40">
-              Contact Info
+            <h4 className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-fg/50">
+              Services
             </h4>
-            <ul className="flex flex-col gap-4 text-sm text-fg/60">
-              <li className="flex items-start gap-2.5">
-                <Mail className="h-4.5 w-4.5 text-accent shrink-0 mt-0.5" />
-                <a href={`mailto:${brand.email}`} className="hover:text-accent transition-colors font-medium break-all">
-                  {brand.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="h-4.5 w-4.5 text-accent shrink-0 mt-0.5" />
-                <a href={`tel:${brand.phoneRaw}`} className="hover:text-accent transition-colors font-medium">
-                  {brand.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5 leading-relaxed font-medium">
-                <MapPin className="h-4.5 w-4.5 text-accent shrink-0 mt-0.5" />
-                <span>
-                  {brand.address}
-                </span>
-              </li>
+            <ul className="flex flex-col gap-2.5">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="text-sm text-muted transition-colors hover:text-accent-deep dark:hover:text-accent"
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Newsletter signup */}
-          <div>
-            <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-fg/40">
-              Newsletter
-            </h4>
-            <p className="text-sm text-fg/50 leading-relaxed mb-4">
-              Subscribe to get updates on web standards, development tips, and startup pricing.
-            </p>
-            {subscribed ? (
-              <p className="text-xs font-bold text-accent">✓ Thank you for subscribing!</p>
-            ) : (
-              <form onSubmit={handleSubscribe} className="relative flex items-center">
-                <input
-                  type="email"
-                  required
-                  placeholder="your@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-fg/10 bg-fg/[0.03] py-3 pl-4 pr-12 text-sm text-fg placeholder:text-fg/30 outline-none focus:border-accent/60 focus:bg-fg/[0.05] transition-colors"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-lg bg-fg text-bg hover:bg-accent hover:text-white transition-colors duration-200"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </form>
-            )}
-          </div>
+          <div className="flex flex-col gap-6">
+            <div>
+              <h4 className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-fg/50">
+                Contact
+              </h4>
+              <ul className="flex flex-col gap-3 text-sm text-muted">
+                <li className="flex items-start gap-2.5">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-champagne-deep dark:text-champagne" />
+                  <a
+                    href={`mailto:${brand.email}`}
+                    className="break-all transition-colors hover:text-fg"
+                  >
+                    {brand.email}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-champagne-deep dark:text-champagne" />
+                  <a
+                    href={`tel:${brand.phoneRaw}`}
+                    className="transition-colors hover:text-fg"
+                  >
+                    {brand.phone}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5 leading-relaxed">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-champagne-deep dark:text-champagne" />
+                  <span>{brand.address}</span>
+                </li>
+              </ul>
+            </div>
 
+            <div>
+              <p className="mb-2.5 text-xs font-medium text-fg/65">
+                Occasional notes on design &amp; web craft
+              </p>
+              {statusMsg ? (
+                <p
+                  className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+                    statusMsg.type === "error"
+                      ? "border-rose-400/35 bg-rose-500/10 text-rose-400"
+                      : "border-accent/35 bg-accent/10 text-accent-deep dark:text-accent"
+                  }`}
+                >
+                  {statusMsg.text}
+                </p>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="relative flex items-center"
+                >
+                  <input
+                    type="email"
+                    required
+                    disabled={submitting}
+                    placeholder="you@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full rounded-xl border border-fg/12 bg-bg/65 py-2.5 pl-3.5 pr-11 text-sm text-fg placeholder:text-fg/35 outline-none transition-colors focus:border-champagne/60 disabled:opacity-60"
+                  />
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    aria-label="Subscribe"
+                    className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-[#34D399] to-[#E8C98E] text-[#061210] transition-transform hover:scale-105 disabled:opacity-60"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Legal links and copyright */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-fg/10 pt-8 text-sm text-fg/40 sm:flex-row">
-          <p className="font-medium">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-fg/[0.08] pt-7 text-xs text-muted sm:flex-row">
+          <p>
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 font-semibold">
-            <Link href="/privacy" className="transition-colors hover:text-accent">
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="transition-colors hover:text-fg">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-accent">
+            <Link href="/terms" className="transition-colors hover:text-fg">
               Terms of Service
             </Link>
           </div>

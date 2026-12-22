@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
-import { Inter, Syne } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/constants/site";
 import Analytics from "@/components/Analytics";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-display",
   display: "swap",
   weight: ["400", "500", "600", "700", "800"],
 });
 
-// Live domain — used for absolute preview-image URLs, sitemap, robots and the
-// structured-data schema below. Override with NEXT_PUBLIC_SITE_URL if it changes.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thea21.in";
 
-// Organization schema (JSON-LD) — helps Google understand the business and can
-// enable richer search results / knowledge-panel info.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -47,45 +52,40 @@ const jsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${brand.name} — Premium Web Design & Development`,
+  title: `${brand.name} — Digital Design & Engineering Studio`,
   description: brand.tagline,
-  // Brand favicon / app icon — circular THEA21 logo.
-  // File: public/brand/logo.png  (square, 512×512+ recommended)
   icons: {
     icon: "/brand/logo.png",
     shortcut: "/brand/logo.png",
     apple: "/brand/logo.png",
   },
   openGraph: {
-    title: `${brand.name} — Premium Web Design & Development`,
+    title: `${brand.name} — Digital Design & Engineering Studio`,
     description: brand.tagline,
     type: "website",
     siteName: brand.name,
-    // Social share preview — wide brand banner.
-    // File: public/brand/banner.png  (1200×630 recommended)
     images: [
       {
         url: "/brand/banner.png",
         width: 1200,
         height: 630,
-        alt: `${brand.name} — We Build Digital Experiences That Grow Your Business`,
+        alt: `${brand.name} — Digital Design & Engineering Studio`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${brand.name} — Premium Web Design & Development`,
+    title: `${brand.name} — Digital Design & Engineering Studio`,
     description: brand.tagline,
     images: ["/brand/banner.png"],
   },
 };
 
-// Runs before paint to set the theme class — prevents a light/dark flash.
 const themeScript = `
 (function () {
   try {
     var stored = localStorage.getItem('theme');
-    var theme = stored || 'dark'; // default to the premium dark look
+    var theme = stored || 'dark';
     document.documentElement.classList.remove('light', 'dark');
     document.documentElement.classList.add(theme);
   } catch (e) {
@@ -100,7 +100,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${syne.variable} dark`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
       <head>

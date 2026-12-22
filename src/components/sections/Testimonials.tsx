@@ -5,11 +5,6 @@ import { Quote, Star } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { testimonials } from "@/constants/site";
 
-const partners = [
-  "TopNotes", "PrepMeet", "Savory Labs", "Figma", "Stripe", "Vercel", 
-  "Next.js", "React", "TailwindCSS", "AWS", "MongoDB", "PostgreSQL"
-];
-
 function initials(name: string) {
   return name
     .split(" ")
@@ -21,49 +16,55 @@ function initials(name: string) {
 }
 
 export default function Testimonials() {
-  // Auto-hide until there are real testimonials — never show fake social proof.
   if (testimonials.length === 0) return null;
 
   return (
-    <section id="testimonials" className="relative px-6 py-32 md:py-40">
+    <section id="testimonials" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Client Reviews"
+          eyebrow="Client Feedback"
           title={
             <>
-              What our clients <span className="text-gradient-accent">say about us</span>
+              Trusted by teams who{" "}
+              <span className="font-serif font-normal italic text-gradient-accent">
+                value craft
+              </span>
             </>
           }
-          subtitle="Real, verified feedback from the founders and startups we've built applications for."
+          subtitle="Direct feedback from the teams and businesses we've partnered with."
         />
 
-        {/* Testimonials Grid */}
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <motion.figure
               key={t.name + i}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group glass flex flex-col gap-6 rounded-3xl p-8 hover:border-accent/40 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(255,77,0,0.05)] transition-all duration-300"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.55,
+                delay: i * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group glass card-sheen flex flex-col gap-6 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45"
             >
-              <div className="flex justify-between items-center">
-                <Quote className="h-7 w-7 text-accent/50" />
-                
-                {/* 5-Star Ratings */}
+              <div className="flex items-center justify-between">
                 <div className="flex gap-0.5">
                   {[...Array(5)].map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-accent text-accent" />
+                    <Star
+                      key={idx}
+                      className="h-3.5 w-3.5 fill-champagne text-champagne"
+                    />
                   ))}
                 </div>
+                <Quote className="h-6 w-6 text-accent/40 transition-colors group-hover:text-accent-soft" />
               </div>
 
-              <blockquote className="text-[15px] leading-relaxed text-fg/75 italic">
+              <blockquote className="text-[15px] leading-relaxed text-fg/85">
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
 
-              <figcaption className="mt-auto flex items-center gap-3.5 pt-4 border-t border-fg/5">
+              <figcaption className="mt-auto flex items-center gap-3.5 border-t border-fg/[0.07] pt-5">
                 {t.avatar ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -72,50 +73,19 @@ export default function Testimonials() {
                     className="h-11 w-11 rounded-full object-cover ring-1 ring-fg/10"
                   />
                 ) : (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-bold text-accent">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/25 bg-accent/15 font-display text-sm font-bold text-accent-soft">
                     {initials(t.name)}
                   </span>
                 )}
                 <span className="flex flex-col">
                   <span className="text-sm font-bold text-fg">{t.name}</span>
-                  <span className="text-xs font-semibold text-fg/55">{t.role}</span>
+                  <span className="font-mono text-[11px] text-muted">
+                    {t.role}
+                  </span>
                 </span>
               </figcaption>
             </motion.figure>
           ))}
-        </div>
-
-        {/* Trusted By logo marquee strip */}
-        <div className="mt-28 border-t border-fg/10 pt-16">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-fg/40 mb-10">
-            Trusted by innovators & integrations worldwide
-          </p>
-
-          <div className="relative w-full overflow-hidden py-4">
-            {/* Soft gradient masks to fade the edges */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-bg to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-bg to-transparent z-10" />
-
-            <div className="flex w-max animate-marquee gap-16 text-center select-none">
-              {/* Render twice for seamless loop */}
-              {partners.map((p, idx) => (
-                <span
-                  key={idx}
-                  className="font-display text-lg sm:text-2xl font-bold tracking-tight text-fg/30 hover:text-accent transition-colors duration-300"
-                >
-                  {p}
-                </span>
-              ))}
-              {partners.map((p, idx) => (
-                <span
-                  key={`dup-${idx}`}
-                  className="font-display text-lg sm:text-2xl font-bold tracking-tight text-fg/30 hover:text-accent transition-colors duration-300"
-                >
-                  {p}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>
