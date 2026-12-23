@@ -4,10 +4,22 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Dumbbell, LayoutDashboard, Sparkles, Stethoscope, UtensilsCrossed, Briefcase } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
+import DemoCoverArt, { type DemoCoverId } from "@/components/demos/DemoCoverArt";
 import { hero, liveProjects, stats } from "@/constants/site";
 
-const HERO_ADMIN_DEMOS = [
+const HERO_ADMIN_DEMOS: {
+  id: DemoCoverId;
+  num: string;
+  name: string;
+  role: string;
+  href: string;
+  landingHref: string;
+  dot: string;
+  pill: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   {
+    id: "savory",
     num: "03",
     name: "SavoryOS",
     role: "Restaurant QR + Kitchen KOT Admin",
@@ -18,6 +30,7 @@ const HERO_ADMIN_DEMOS = [
     icon: UtensilsCrossed,
   },
   {
+    id: "auracare",
     num: "04",
     name: "AuraCare",
     role: "Clinic OPD + Doctor Queue Admin",
@@ -28,6 +41,7 @@ const HERO_ADMIN_DEMOS = [
     icon: Stethoscope,
   },
   {
+    id: "pulseos",
     num: "05",
     name: "PulseOS",
     role: "Gym CRM + Owner Revenue Admin",
@@ -38,6 +52,7 @@ const HERO_ADMIN_DEMOS = [
     icon: Dumbbell,
   },
   {
+    id: "studioos",
     num: "06",
     name: "StudioOS",
     role: "Client Proposals + GST Invoice Admin",
@@ -47,7 +62,7 @@ const HERO_ADMIN_DEMOS = [
     pill: "border-champagne/40 bg-champagne/10 text-champagne-deep dark:text-champagne",
     icon: Briefcase,
   },
-] as const;
+];
 
 export default function Hero() {
   const container = {
@@ -222,10 +237,10 @@ export default function Hero() {
                   return (
                     <div
                       key={demo.num}
-                      className="flex flex-col justify-between rounded-xl border border-fg/10 bg-surface/70 p-3.5 transition-all hover:border-champagne/40"
+                      className="group flex flex-col justify-between rounded-xl border border-fg/10 bg-surface/70 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-champagne/40 hover:shadow-lg"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="mb-2.5 flex items-center justify-between gap-2">
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider ${demo.pill}`}
                           >
@@ -234,7 +249,12 @@ export default function Hero() {
                           </span>
                           <Icon className="h-3.5 w-3.5 text-muted" />
                         </div>
-                        <p className="mt-2 font-sans text-base font-bold text-fg">
+
+                        <Link href={demo.href} className="block overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-[1.02]">
+                          <DemoCoverArt id={demo.id} />
+                        </Link>
+
+                        <p className="mt-3 font-sans text-base font-bold text-fg">
                           {demo.name}
                         </p>
                         <p className="mt-0.5 text-[11px] leading-snug text-muted">
