@@ -2,9 +2,52 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Dumbbell, LayoutDashboard, Sparkles, Stethoscope, UtensilsCrossed, Briefcase } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { hero, liveProjects, stats } from "@/constants/site";
+
+const HERO_ADMIN_DEMOS = [
+  {
+    num: "03",
+    name: "SavoryOS",
+    role: "Restaurant QR + Kitchen KOT Admin",
+    href: "/demos/savory",
+    landingHref: "/demos/savory?view=landing",
+    dot: "bg-amber-400",
+    pill: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300",
+    icon: UtensilsCrossed,
+  },
+  {
+    num: "04",
+    name: "AuraCare",
+    role: "Clinic OPD + Doctor Queue Admin",
+    href: "/demos/auracare",
+    landingHref: "/demos/auracare?view=landing",
+    dot: "bg-teal-400",
+    pill: "border-teal-500/30 bg-teal-500/10 text-teal-600 dark:text-teal-300",
+    icon: Stethoscope,
+  },
+  {
+    num: "05",
+    name: "PulseOS",
+    role: "Gym CRM + Owner Revenue Admin",
+    href: "/demos/pulseos",
+    landingHref: "/demos/pulseos?view=landing",
+    dot: "bg-emerald-400",
+    pill: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    icon: Dumbbell,
+  },
+  {
+    num: "06",
+    name: "StudioOS",
+    role: "Client Proposals + GST Invoice Admin",
+    href: "/demos/studioos",
+    landingHref: "/demos/studioos",
+    dot: "bg-[#E8C98E]",
+    pill: "border-champagne/40 bg-champagne/10 text-champagne-deep dark:text-champagne",
+    icon: Briefcase,
+  },
+] as const;
 
 export default function Hero() {
   const container = {
@@ -84,13 +127,22 @@ export default function Hero() {
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </MagneticButton>
             <MagneticButton
-              href="/work"
+              href="/demos"
               variant="ghost"
               className="w-full sm:w-auto px-7"
             >
-              Explore Our Work
+              <LayoutDashboard className="h-4 w-4" />
+              Try Live Admin &amp; App Demos
             </MagneticButton>
           </motion.div>
+
+          {/* Multi-domain capability strip */}
+          <motion.p
+            variants={item}
+            className="mt-5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted/90"
+          >
+            Websites · Full Admin Panels · Client Portals · Landing Pages · CRMs · SaaS &amp; Ecommerce
+          </motion.p>
 
           {/* Sculptural Beveled Glass Showcase Stage */}
           <motion.div
@@ -145,6 +197,71 @@ export default function Hero() {
                   </div>
                 </Link>
               ))}
+            </div>
+
+            {/* Interactive Admin-Panel & Landing Product Sandboxes */}
+            <div className="relative z-10 mt-5 rounded-2xl border border-fg/10 bg-bg/55 p-4 text-left sm:p-5">
+              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-fg/85">
+                    Interactive Admin Panel + Brand Landing Sandboxes (Live DB)
+                  </span>
+                </div>
+                <Link
+                  href="/demos"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-deep hover:underline dark:text-accent"
+                >
+                  Open All 4 Products <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {HERO_ADMIN_DEMOS.map((demo) => {
+                  const Icon = demo.icon;
+                  return (
+                    <div
+                      key={demo.num}
+                      className="flex flex-col justify-between rounded-xl border border-fg/10 bg-surface/70 p-3.5 transition-all hover:border-champagne/40"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider ${demo.pill}`}
+                          >
+                            <span className={`h-1.5 w-1.5 rounded-full ${demo.dot}`} />
+                            {demo.num} Live
+                          </span>
+                          <Icon className="h-3.5 w-3.5 text-muted" />
+                        </div>
+                        <p className="mt-2 font-sans text-base font-bold text-fg">
+                          {demo.name}
+                        </p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-muted">
+                          {demo.role}
+                        </p>
+                      </div>
+
+                      <div className="mt-3.5 flex items-center gap-1.5 border-t border-fg/[0.07] pt-2.5">
+                        <Link
+                          href={demo.href}
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#34D399] to-[#E8C98E] px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#061210] transition-transform hover:scale-[1.02]"
+                        >
+                          App + Admin <ArrowUpRight className="h-3 w-3" />
+                        </Link>
+                        {demo.landingHref !== demo.href && (
+                          <Link
+                            href={demo.landingHref}
+                            className="inline-flex items-center justify-center rounded-full border border-fg/15 bg-fg/[0.04] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-fg/80 transition-colors hover:border-champagne/40 hover:text-fg"
+                          >
+                            Landing
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Integrated serene studio stats strip */}

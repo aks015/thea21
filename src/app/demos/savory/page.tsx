@@ -16,6 +16,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import DemoBar from "@/components/demos/DemoBar";
+import DemoLandingOverview from "@/components/demos/DemoLandingOverview";
 import { getSupabaseClient } from "@/lib/supabase";
 
 type Dish = {
@@ -136,7 +137,16 @@ function DishPlatingArt({ accent, veg }: { accent: string; veg: boolean }) {
 }
 
 export default function SavoryDemoPage() {
-  const [view, setView] = useState<"customer" | "kitchen">("customer");
+  const [view, setView] = useState<"landing" | "customer" | "kitchen">("customer");
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("view") === "landing"
+    ) {
+      setView("landing");
+    }
+  }, []);
   const [activeCat, setActiveCat] = useState<(typeof CATEGORIES)[number]>("All");
   const [table, setTable] = useState("Table 04");
   const [cart, setCart] = useState<Record<number, number>>({ 1: 1, 6: 1 });
@@ -278,9 +288,20 @@ export default function SavoryDemoPage() {
             </div>
           </div>
 
-          {/* Dual Mode Switcher */}
+          {/* 3-Mode Switcher */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-full border border-[#E6A145]/25 bg-black/40 p-1">
+            <div className="inline-flex flex-wrap rounded-full border border-[#E6A145]/25 bg-black/40 p-1">
+              <button
+                onClick={() => setView("landing")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  view === "landing"
+                    ? "bg-[#E6A145] text-[#0D0907]"
+                    : "text-[#C8B8A6] hover:text-white"
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Product Landing
+              </button>
               <button
                 onClick={() => setView("customer")}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -300,7 +321,7 @@ export default function SavoryDemoPage() {
                 }`}
               >
                 <ChefHat className="h-3.5 w-3.5" />
-                Live Kitchen (KOT)
+                Kitchen Admin (KOT)
                 <span className="rounded-full bg-black/25 px-1.5 py-0.5 font-mono text-[10px]">
                   {orders.filter((o) => o.status !== "served").length}
                 </span>
@@ -311,7 +332,43 @@ export default function SavoryDemoPage() {
       </header>
 
       <main className="relative z-10 mx-auto max-w-7xl px-6 py-8">
-        {view === "customer" ? (
+        {view === "landing" ? (
+          <DemoLandingOverview
+            theme="savory"
+            eyebrow="SavoryOS · Restaurant QR + Kitchen Admin"
+            headline="Turn every dining table into a"
+            highlight="self-ordering revenue desk."
+            subtitle="Contactless QR dining menu paired with a live Kitchen Display Admin Panel. Guests order in 3 taps without installing any app while your kitchen tracks every KOT ticket in real time."
+            customerLabel="Open Table QR Menu"
+            adminLabel="Open Kitchen Admin (KOT)"
+            onOpenCustomer={() => setView("customer")}
+            onOpenAdmin={() => setView("kitchen")}
+            metrics={[
+              { label: "Active KOT Queue", value: `${orders.filter((o) => o.status !== "served").length} Tickets` },
+              { label: "Avg Order Turnaround", value: "< 14 Mins" },
+              { label: "Zero App Friction", value: "100% Web QR" },
+              { label: "Custom Build", value: "₹45k – ₹75k" },
+            ]}
+            customerHeading="Seamless Table QR Experience"
+            customerPoints={[
+              "Instant mobile-first menu by table number (no Play Store app required)",
+              "Veg/Non-veg categories, signature dish showcase & live GST tray",
+              "Real-time ticket code confirmation sent directly to kitchen",
+            ]}
+            adminHeading="Live Kitchen & Manager KOT Panel"
+            adminPoints={[
+              "Real-time order queue persisted on PostgreSQL (survives page reloads)",
+              "1-tap ticket workflow: Pending → Preparing → Ready → Served",
+              "Multi-table tracking so zero orders ever slip during rush hours",
+            ]}
+            outcomeHeading="Tailored For Your Brand"
+            outcomePoints={[
+              "Custom restaurant branding, menu photography & UPI/Razorpay checkout",
+              "Works on any existing kitchen tablet, phone, or billing desktop",
+              "Deployed on your domain in 2–3 weeks with full source ownership",
+            ]}
+          />
+        ) : view === "customer" ? (
           <div className="grid gap-8 lg:grid-cols-[1fr_370px]">
             {/* Menu Column */}
             <div>

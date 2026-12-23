@@ -8,11 +8,13 @@ import {
   MessageCircle,
   Plus,
   RefreshCw,
+  Sparkles,
   TrendingUp,
   UserPlus,
   Users,
 } from "lucide-react";
 import DemoBar from "@/components/demos/DemoBar";
+import DemoLandingOverview from "@/components/demos/DemoLandingOverview";
 import { getSupabaseClient } from "@/lib/supabase";
 
 type GymMember = {
@@ -60,7 +62,16 @@ const MONTHLY_TREND = [
 ];
 
 export default function PulseOSDemoPage() {
-  const [view, setView] = useState<"owner" | "join">("owner");
+  const [view, setView] = useState<"landing" | "owner" | "join">("owner");
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("view") === "landing"
+    ) {
+      setView("landing");
+    }
+  }, []);
   const [filter, setFilter] = useState<"all" | "expiring" | "active">("all");
   const [members, setMembers] = useState<GymMember[]>([]);
   const [loading, setLoading] = useState(true);
@@ -168,7 +179,18 @@ export default function PulseOSDemoPage() {
             </div>
           </div>
 
-          <div className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1">
+          <div className="inline-flex flex-wrap rounded-full border border-white/10 bg-white/[0.04] p-1">
+            <button
+              onClick={() => setView("landing")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                view === "landing"
+                  ? "bg-[#22C55E] text-[#05120A]"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              Product Landing
+            </button>
             <button
               onClick={() => setView("owner")}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -177,7 +199,7 @@ export default function PulseOSDemoPage() {
                   : "text-slate-400 hover:text-white"
               }`}
             >
-              Owner Command Center
+              Owner Admin CRM
             </button>
             <button
               onClick={() => setView("join")}
@@ -194,7 +216,43 @@ export default function PulseOSDemoPage() {
       </header>
 
       <main className="relative z-10 mx-auto max-w-7xl px-6 py-9">
-        {view === "owner" ? (
+        {view === "landing" ? (
+          <DemoLandingOverview
+            theme="pulseos"
+            eyebrow="PulseOS · Gym CRM & Membership Engine"
+            headline="Automate memberships, renewals & MRR inside one"
+            highlight="executive gym console."
+            subtitle="Replace messy Excel sheets with a conversion-ready Public Join Portal synced straight into an Executive Owner Admin CRM with 1-click renewals and WhatsApp nudges."
+            customerLabel="Open Public Join Portal"
+            adminLabel="Open Owner Admin CRM"
+            onOpenCustomer={() => setView("join")}
+            onOpenAdmin={() => setView("owner")}
+            metrics={[
+              { label: "Live Club Revenue", value: `₹${(284496 + members.reduce((a, m) => a + m.plan_amount, 0)).toLocaleString("en-IN")}` },
+              { label: "Active Members", value: `${182 + members.length}` },
+              { label: "Renewal Automation", value: "1-Click +30d" },
+              { label: "Custom Build", value: "₹50k – ₹85k" },
+            ]}
+            customerHeading="High-Converting Member Join Portal"
+            customerPoints={[
+              "Sleek monthly, quarterly & annual transformation plan cards",
+              "Instant member signup written straight into club database",
+              "Ready for Razorpay / UPI auto-debit & welcome WhatsApp passes",
+            ]}
+            adminHeading="Executive Owner CRM & Revenue Panel"
+            adminPoints={[
+              "Real-time Monthly Revenue (MRR), Active & Expiring Soon KPIs",
+              "6-month recurring growth chart + filterable member roster",
+              "1-click '+30d Renew' & pre-filled 'WhatsApp Remind' retention tools",
+            ]}
+            outcomeHeading="Built For Modern Fitness Brands"
+            outcomePoints={[
+              "Ideal for Gyms, CrossFit Boxes, Yoga, Martial Arts & Pilates Studios",
+              "Add trainer attendance, diet plans & biometric check-in logs",
+              "White-labeled & launched on your club domain in 2–3 weeks",
+            ]}
+          />
+        ) : view === "owner" ? (
           <div>
             {/* KPI Row */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

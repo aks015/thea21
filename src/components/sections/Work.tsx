@@ -12,7 +12,8 @@ const LIVE_DEMO_ROUTES: Record<string, string> = {
   savory: "/demos/savory",
   medicare: "/demos/auracare",
   pulsefit: "/demos/pulseos",
-  nimbus: "/demos/pulseos",
+  nimbus: "/demos/studioos",
+  atelier: "/demos/studioos",
 };
 
 const tabs = ["All", "Web Apps", "Landing Pages", "E-commerce", "Websites"] as const;

@@ -194,16 +194,17 @@ export default function Services() {
     <section id="services" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="What We Craft"
+          eyebrow="Every Type of Digital System"
           title={
             <>
-              Services shaped with{" "}
+              Websites,{" "}
               <span className="font-serif font-normal italic text-gradient-accent">
-                quiet precision
-              </span>
+                admin panels
+              </span>{" "}
+              &amp; custom software
             </>
           }
-          subtitle="Thoughtful design paired with fast, resilient engineering — everything you need to launch and grow gracefully."
+          subtitle="High-converting landing pages, multi-role admin dashboards, POS/KOT tools, CRMs, booking engines, ecommerce & full-stack SaaS tailored to your workflow."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">

@@ -9,11 +9,13 @@ import {
   MessageCircle,
   QrCode,
   RefreshCw,
+  Sparkles,
   Stethoscope,
   UserCheck,
   Users,
 } from "lucide-react";
 import DemoBar from "@/components/demos/DemoBar";
+import DemoLandingOverview from "@/components/demos/DemoLandingOverview";
 import { getSupabaseClient } from "@/lib/supabase";
 
 type Doctor = {
@@ -72,7 +74,16 @@ const DOCTORS: Doctor[] = [
 const SLOTS = ["10:00 AM", "10:30 AM", "11:15 AM", "12:00 PM", "04:30 PM", "05:15 PM", "06:00 PM", "06:45 PM"];
 
 export default function AuraCareDemoPage() {
-  const [view, setView] = useState<"patient" | "doctor">("patient");
+  const [view, setView] = useState<"landing" | "patient" | "doctor">("patient");
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("view") === "landing"
+    ) {
+      setView("landing");
+    }
+  }, []);
   const [doctor, setDoctor] = useState<Doctor>(DOCTORS[0]);
   const [slot, setSlot] = useState("11:15 AM");
   const [patientName, setPatientName] = useState("Ananya Verma");
@@ -215,7 +226,18 @@ export default function AuraCareDemoPage() {
               NOW SERVING: {inCabin ? inCabin.token_code : "READY"}
             </span>
 
-            <div className="inline-flex rounded-full border border-[#0B4F54]/15 bg-[#E9F3F2] p-1">
+            <div className="inline-flex flex-wrap rounded-full border border-[#0B4F54]/15 bg-[#E9F3F2] p-1">
+              <button
+                onClick={() => setView("landing")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  view === "landing"
+                    ? "bg-[#0B4F54] text-white shadow-sm"
+                    : "text-[#366468] hover:text-[#0B4F54]"
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Product Landing
+              </button>
               <button
                 onClick={() => setView("patient")}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -235,7 +257,7 @@ export default function AuraCareDemoPage() {
                 }`}
               >
                 <Users className="h-3.5 w-3.5" />
-                Doctor Queue ({waitingQueue.length})
+                Doctor Admin Queue ({waitingQueue.length})
               </button>
             </div>
           </div>
@@ -243,7 +265,43 @@ export default function AuraCareDemoPage() {
       </header>
 
       <main className="mx-auto max-w-7xl px-6 py-9">
-        {view === "patient" ? (
+        {view === "landing" ? (
+          <DemoLandingOverview
+            theme="auracare"
+            eyebrow="AuraCare · Clinic OPD & Doctor Queue OS"
+            headline="Eliminate crowded clinic lobbies with"
+            highlight="live OPD tokens."
+            subtitle="Give patients a smooth online specialist booking & digital OPD pass while doctors and receptionists run a synchronized live queue admin console."
+            customerLabel="Open Patient Booking"
+            adminLabel="Open Doctor Admin Queue"
+            onOpenCustomer={() => setView("patient")}
+            onOpenAdmin={() => setView("doctor")}
+            metrics={[
+              { label: "Currently Serving", value: inCabin ? inCabin.token_code : "READY" },
+              { label: "Waiting Patients", value: `${waitingQueue.length} in Queue` },
+              { label: "Booking Time", value: "< 20 Sec" },
+              { label: "Custom Build", value: "₹55k – ₹90k" },
+            ]}
+            customerHeading="Frictionless Patient Booking"
+            customerPoints={[
+              "Specialist doctor selection with consultation fee & time slots",
+              "Instant Digital OPD Pass with WhatsApp confirmation sharing",
+              "Live currently-serving token visibility before arriving at clinic",
+            ]}
+            adminHeading="Reception & Doctor Queue Admin"
+            adminPoints={[
+              "One-click 'Call Next Patient →' advancing live queue status",
+              "Real-time Supabase token sync across reception & doctor cabins",
+              "Complete visibility of waiting, in-cabin & completed visits",
+            ]}
+            outcomeHeading="Ready For Multi-Doctor Clinics"
+            outcomePoints={[
+              "Customizable for Dental, Eye, Ortho, Diagnostic & Polyclinics",
+              "Add prescription PDFs, lab reports & Razorpay advance fees",
+              "Full deployment on your clinic domain in 3 weeks",
+            ]}
+          />
+        ) : view === "patient" ? (
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             {/* Left Booking Form */}
             <form onSubmit={handleBookToken} className="space-y-6">

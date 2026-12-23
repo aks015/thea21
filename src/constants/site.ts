@@ -35,11 +35,11 @@ export const nav = [
 ];
 
 export const hero = {
-  badge: "Premium Web Design & Development Studio based in Indore, India",
+  badge: "Websites, Admin Panels & Custom Software Studio · Indore & Global",
   lines: ["We Build", "Premium Digital", "Experiences."],
-  rotating: ["Websites.", "Landing Pages.", "Ecommerce.", "Dashboards.", "Web Apps."],
+  rotating: ["Websites.", "Admin Panels.", "Landing Pages.", "Ecommerce.", "SaaS Apps."],
   subtitle:
-    "From idea to launch — we craft fast, modern, conversion-focused websites and web applications for startups and businesses worldwide.",
+    "From high-converting landing pages to full-stack admin panels, POS/KOT systems, client portals, CRM dashboards, and custom SaaS — built end-to-end with live databases.",
 };
 
 export const stats = [
@@ -94,10 +94,10 @@ export const services = [
   },
   {
     slug: "web-apps",
-    title: "Web Applications",
-    desc: "Custom dashboards and tools tailored to your workflow.",
+    title: "Admin Panels & Web Apps",
+    desc: "Custom admin dashboards, CRMs, client portals, POS/KOT & multi-role SaaS software.",
     icon: "LayoutDashboard",
-    detailedDesc: "When a standard website isn't enough, we build custom web applications, SaaS dashboards, and workflow tools. Using robust frameworks like Next.js, React, Node.js, and databases like PostgreSQL or MongoDB, we deliver apps with user authentication, real-time analytics, and smooth APIs.",
+    detailedDesc: "When a standard website isn't enough, we build custom web applications with full admin panels, role-based portals, CRMs, booking engines, and PostgreSQL/Supabase backends.",
     features: [
       "Role-based authentication & secure databases",
       "Interactive analytics dashboards & charts",

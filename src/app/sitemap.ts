@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/demos/savory",
     "/demos/auracare",
     "/demos/pulseos",
+    "/demos/studioos",
     "/services",
     "/work",
     "/pricing",

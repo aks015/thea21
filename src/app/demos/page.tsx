@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Briefcase,
   CheckCircle2,
   Database,
   Dumbbell,
   Layers,
+  LayoutDashboard,
   Sparkles,
   Stethoscope,
   UtensilsCrossed,
@@ -20,9 +22,9 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 export const metadata: Metadata = {
-  title: "Live Product Demos — SavoryOS, AuraCare & PulseOS",
+  title: "Live Product Demos — SavoryOS, AuraCare, PulseOS & StudioOS",
   description:
-    "Test-drive TheA21's flagship interactive digital products backed by live Supabase databases: SavoryOS (Restaurant QR + Kitchen KOT), AuraCare (Clinic OPD Queue), and PulseOS (Gym & Club CRM).",
+    "Test-drive TheA21's full-stack admin panel products, landing pages & customer portals backed by live Supabase Postgres: SavoryOS, AuraCare, PulseOS & StudioOS.",
 };
 
 const FLAGSHIP_DEMOS = [
@@ -31,16 +33,17 @@ const FLAGSHIP_DEMOS = [
     name: "SavoryOS",
     industry: "Hospitality & Dining",
     href: "/demos/savory",
+    landingHref: "/demos/savory?view=landing",
     accent: "from-amber-400/25 via-orange-500/10 to-transparent",
     badgeClass: "border-amber-400/30 bg-amber-400/10 text-amber-300",
     dotColor: "bg-amber-400",
     tagline:
-      "Contactless Table QR Ordering synced live with an interactive Kitchen Display (KOT).",
-    views: ["Guest Table QR Menu", "Kitchen Live KOT Board"],
+      "Brand Landing Page + Table QR Menu synced live with an interactive Kitchen Display Admin (KOT).",
+    views: ["Product Landing", "Guest Table QR", "Kitchen Admin (KOT)"],
     highlights: [
-      "Custom curated menu with GST invoice tray",
-      "Real-time Supabase order queue (Pending → Preparing → Ready)",
-      "Zero app-download experience on mobile browsers",
+      "Curated menu with GST invoice tray & instant table selection",
+      "Real-time Supabase KOT queue (Pending → Preparing → Ready)",
+      "Full Restaurant Landing Page explaining ROI & workflow clearly",
     ],
     buildRange: "₹45,000 – ₹75,000",
     timeline: "2–3 Weeks",
@@ -54,16 +57,17 @@ const FLAGSHIP_DEMOS = [
     name: "AuraCare",
     industry: "Clinics & OPD",
     href: "/demos/auracare",
+    landingHref: "/demos/auracare?view=landing",
     accent: "from-teal-400/25 via-cyan-500/10 to-transparent",
     badgeClass: "border-teal-400/30 bg-teal-400/10 text-teal-300",
     dotColor: "bg-teal-400",
     tagline:
-      "Frictionless Patient OPD Token Booking paired with a live Reception & Doctor Queue Console.",
-    views: ["Patient OPD Booking", "Doctor & Reception Queue"],
+      "Clinic Landing Page + Patient OPD Token Booking paired with a live Doctor & Reception Queue Admin.",
+    views: ["Product Landing", "Patient Booking", "Doctor Admin Queue"],
     highlights: [
-      "Specialist selection with smart slot locking",
-      "Instant digital OPD pass + WhatsApp confirmation link",
-      "One-tap Call Next Patient & queue progression",
+      "Specialist selection with slot locking & instant Digital OPD Pass",
+      "One-tap 'Call Next Patient →' live clinic queue progression",
+      "WhatsApp confirmation share + clear Clinic overview landing view",
     ],
     buildRange: "₹55,000 – ₹90,000",
     timeline: "3 Weeks",
@@ -77,16 +81,17 @@ const FLAGSHIP_DEMOS = [
     name: "PulseOS",
     industry: "Fitness & Clubs",
     href: "/demos/pulseos",
+    landingHref: "/demos/pulseos?view=landing",
     accent: "from-emerald-400/25 via-teal-500/10 to-transparent",
     badgeClass: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
     dotColor: "bg-emerald-400",
     tagline:
-      "Executive Gym Revenue CRM with live MRR telemetry, 1-click renewals & member join portal.",
-    views: ["Executive Owner CRM", "Public Member Join Portal"],
+      "Fitness Studio Landing + Public Join Portal synced to an Executive Owner Revenue Admin CRM.",
+    views: ["Product Landing", "Owner Admin CRM", "Public Join Portal"],
     highlights: [
-      "Live MRR revenue chart, active members & expiry alerts",
-      "1-click +30 day membership renewal & WhatsApp reminders",
-      "Instant new member onboarding written to Postgres",
+      "Live MRR revenue chart, active members & expiry alert dashboard",
+      "1-click +30d membership renewal & pre-filled WhatsApp nudges",
+      "Public transformation plan cards writing new members to Postgres",
     ],
     buildRange: "₹50,000 – ₹85,000",
     timeline: "2–3 Weeks",
@@ -95,7 +100,42 @@ const FLAGSHIP_DEMOS = [
     previewChip: "MRR Telemetry • Active CRM",
     previewMetric: "+34% Renewal Rate",
   },
+  {
+    number: "04",
+    name: "StudioOS",
+    industry: "Agencies & B2B Portals",
+    href: "/demos/studioos",
+    landingHref: null,
+    accent: "from-[#E8C98E]/25 via-emerald-500/10 to-transparent",
+    badgeClass: "border-champagne/35 bg-champagne/10 text-champagne",
+    dotColor: "bg-[#E8C98E]",
+    tagline:
+      "Used by TheA21 daily: Client Proposal, Live Milestone Tracker & Printable GST Invoice Portal.",
+    views: ["Studio Admin Console", "Client Proposal Room", "GST Tax Invoice"],
+    highlights: [
+      "Publish shareable client proposal links (?deal=A21-201) in 10s",
+      "1-click Online Proposal Approval & 5-stage project roadmap sync",
+      "Instant printable SAC 998314 GST Tax Invoice & payment tracking",
+    ],
+    buildRange: "₹45,000 – ₹80,000",
+    timeline: "2 Weeks",
+    icon: Briefcase,
+    previewBg: "bg-[#0A0D12] border-[#E8C98E]/30 text-[#F5F3EE]",
+    previewChip: "Deal #A21-201 • Scope Approved",
+    previewMetric: "In-House Daily OS",
+  },
 ] as const;
+
+const SYSTEM_CAPABILITIES = [
+  "Role-Based Admin Panels",
+  "Client Proposal & Billing Portals",
+  "Restaurant POS & Kitchen KOT",
+  "Clinic OPD & Appointment Queues",
+  "SaaS Subscription Dashboards",
+  "High-Converting Landing Pages",
+  "Headless Ecommerce & Inventory",
+  "WhatsApp & Razorpay Automations",
+];
 
 export default function DemosHubPage() {
   return (
@@ -114,17 +154,17 @@ export default function DemosHubPage() {
 
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
-            eyebrow="Interactive Flagship Sandboxes"
+            eyebrow="Full-Stack Admin Panels & Interactive Products"
             title={
               <>
                 Test-drive our{" "}
                 <span className="font-serif italic font-normal text-gradient">
-                  live products
+                  live software
                 </span>{" "}
                 before you commission yours.
               </>
             }
-            subtitle="Not static screenshots. Every demo below runs on real PostgreSQL persistence with both a customer-facing experience and a live operator dashboard."
+            subtitle="TheA21 builds websites of every kind — from conversion landing pages to complete admin panels, CRMs, booking queues, and client portals backed by live PostgreSQL."
           />
 
           {/* Live Architecture Strip */}
@@ -132,18 +172,18 @@ export default function DemosHubPage() {
             {[
               {
                 icon: Layers,
-                title: "Dual-View Architecture",
-                desc: "Switch cleanly between Customer UI and Admin Console",
+                title: "Landing + Customer + Admin",
+                desc: "Every flagship system includes Brand Landing, Customer UI & Admin Console",
               },
               {
                 icon: Database,
                 title: "Live Supabase Sync",
-                desc: "Orders, OPD tokens & memberships persist across reloads",
+                desc: "Orders, OPD tokens, gym renewals & client deals persist across reloads",
               },
               {
-                icon: Sparkles,
-                title: "White-Label Ready",
-                desc: "Customized to your brand, domain, Razorpay & WhatsApp",
+                icon: LayoutDashboard,
+                title: "Every Custom Workflow",
+                desc: "Built cleanly with auth, analytics, Razorpay UPI, WhatsApp & PDF invoices",
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -166,8 +206,8 @@ export default function DemosHubPage() {
             })}
           </div>
 
-          {/* 3 Flagship Product Showcases */}
-          <div className="mt-16 grid gap-7 lg:grid-cols-3">
+          {/* 4 Flagship Product Showcases in 2x2 Bento Grid */}
+          <div className="mt-14 grid gap-7 md:grid-cols-2">
             {FLAGSHIP_DEMOS.map((demo) => {
               const Icon = demo.icon;
               return (
@@ -224,7 +264,7 @@ export default function DemosHubPage() {
                     </div>
                   </Link>
 
-                  {/* Copy & Dual Modes */}
+                  {/* Copy & Views */}
                   <div className="relative mt-5 flex flex-1 flex-col">
                     <p className="text-sm leading-relaxed text-muted">
                       {demo.tagline}
@@ -271,14 +311,23 @@ export default function DemosHubPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <Link
                           href={demo.href}
                           className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#34D399] via-[#5EEAD4] to-[#E8C98E] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#061210] shadow-lg transition-all hover:brightness-105"
                         >
-                          Launch Demo
+                          App &amp; Admin
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
+                        {demo.landingHref && (
+                          <Link
+                            href={demo.landingHref}
+                            className="inline-flex items-center justify-center gap-1 rounded-full border border-champagne/30 bg-champagne/10 px-4 py-3 text-xs font-semibold text-champagne-deep dark:text-champagne transition-colors hover:bg-champagne/20"
+                          >
+                            <Sparkles className="h-3.5 w-3.5" />
+                            Landing View
+                          </Link>
+                        )}
                         <Link
                           href="/contact"
                           className="inline-flex items-center justify-center rounded-full border border-fg/15 bg-fg/[0.04] px-4 py-3 text-xs font-semibold text-fg transition-colors hover:border-champagne/40 hover:bg-champagne/10"
@@ -293,8 +342,37 @@ export default function DemosHubPage() {
             })}
           </div>
 
+          {/* What Else We Build Strip */}
+          <div className="mt-12 rounded-[28px] border border-fg/10 bg-surface/65 p-6 backdrop-blur-xl sm:p-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-deep dark:text-champagne">
+                  Any Industry · Any Complexity
+                </p>
+                <h2 className="mt-1 font-sans text-xl font-bold tracking-tight text-fg sm:text-2xl">
+                  We engineer admin panels &amp; custom web systems for every workflow
+                </h2>
+              </div>
+              <MagneticButton href="/contact" variant="primary">
+                Discuss Your Custom System
+                <ArrowUpRight className="h-4 w-4" />
+              </MagneticButton>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {SYSTEM_CAPABILITIES.map((cap) => (
+                <span
+                  key={cap}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-fg/10 bg-bg/60 px-3.5 py-1.5 font-mono text-[11px] font-medium text-fg/80"
+                >
+                  <CheckCircle2 className="h-3 w-3 text-accent-soft" />
+                  {cap}
+                </span>
+              ))}
+            </div>
+          </div>
+
           {/* Deployed SaaS Products Strip */}
-          <div className="mt-16 rounded-[28px] border border-fg/10 bg-surface/65 p-6 backdrop-blur-xl sm:p-8">
+          <div className="mt-8 rounded-[28px] border border-fg/10 bg-surface/65 p-6 backdrop-blur-xl sm:p-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div>
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-soft">
@@ -314,10 +392,6 @@ export default function DemosHubPage() {
                 </MagneticButton>
                 <MagneticButton href="/work/prepmeet" variant="ghost">
                   PrepMeet AI Coach
-                  <ArrowUpRight className="h-4 w-4" />
-                </MagneticButton>
-                <MagneticButton href="/contact" variant="primary">
-                  Request Custom Demo
                   <ArrowUpRight className="h-4 w-4" />
                 </MagneticButton>
               </div>
