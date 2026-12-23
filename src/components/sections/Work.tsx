@@ -8,6 +8,13 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectMockup from "@/components/sections/ProjectMockup";
 import { projects, liveProjects } from "@/constants/site";
 
+const LIVE_DEMO_ROUTES: Record<string, string> = {
+  savory: "/demos/savory",
+  medicare: "/demos/auracare",
+  pulsefit: "/demos/pulseos",
+  nimbus: "/demos/pulseos",
+};
+
 const tabs = ["All", "Web Apps", "Landing Pages", "E-commerce", "Websites"] as const;
 type TabType = (typeof tabs)[number];
 
@@ -103,6 +110,7 @@ export default function Work({ limit }: { limit?: number }) {
               const coverImg =
                 "cover" in project && project.cover ? project.cover : null;
               const hasUrl = "url" in project && project.url;
+              const liveDemoHref = LIVE_DEMO_ROUTES[project.slug];
 
               return (
                 <motion.article
@@ -116,9 +124,13 @@ export default function Work({ limit }: { limit?: number }) {
                 >
                   {/* Browser Mockup Frame */}
                   <Link
-                    href={`/work/${project.slug}`}
+                    href={liveDemoHref ?? `/work/${project.slug}`}
                     className="relative block overflow-hidden rounded-2xl border border-fg/10 bg-surface"
-                    aria-label={`View ${project.title} case study`}
+                    aria-label={
+                      liveDemoHref
+                        ? `Launch ${project.title} live interactive demo`
+                        : `View ${project.title} case study`
+                    }
                   >
                     {/* Browser Top Bar — LIVE badge lives cleanly here, never blocking logos */}
                     <div className="flex items-center justify-between border-b border-fg/[0.07] bg-fg/[0.03] px-3.5 py-2.5">
@@ -132,15 +144,17 @@ export default function Work({ limit }: { limit?: number }) {
                           ? project.url
                               .replace(/^https?:\/\//, "")
                               .replace(/\/$/, "")
+                          : liveDemoHref
+                          ? `thea21.in${liveDemoHref}`
                           : `thea21.in/work/${project.slug}`}
                       </span>
-                      {project.isLive ? (
+                      {project.isLive || liveDemoHref ? (
                         <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[9px] font-semibold uppercase tracking-wider text-emerald-400">
                           <span className="relative flex h-1.5 w-1.5">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80" />
                             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
                           </span>
-                          Live
+                          {liveDemoHref ? "Sandbox" : "Live"}
                         </span>
                       ) : (
                         <span className="w-8 shrink-0" aria-hidden />
@@ -176,7 +190,8 @@ export default function Work({ limit }: { limit?: number }) {
                       {/* Hover Overlay (now properly clickable inside Link with valid z-20) */}
                       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/70 opacity-0 backdrop-blur-[3px] transition-opacity duration-300 group-hover:opacity-100">
                         <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#34D399] to-[#E8C98E] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#061210] shadow-xl transition-transform duration-300 group-hover:scale-105">
-                          View Case Study <ArrowUpRight className="h-3.5 w-3.5" />
+                          {liveDemoHref ? "Launch Live Demo" : "View Case Study"}{" "}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </span>
                       </div>
                     </div>
@@ -229,13 +244,24 @@ export default function Work({ limit }: { limit?: number }) {
                             </span>
                           ))}
                         </div>
-                        <Link
-                          href={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-fg/75 transition-colors hover:text-accent-soft"
-                        >
-                          Case study
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
+                        <div className="flex items-center gap-3">
+                          {liveDemoHref && (
+                            <Link
+                              href={liveDemoHref}
+                              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#34D399] to-[#E8C98E] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#061210] shadow-sm transition-transform hover:scale-105"
+                            >
+                              Live Demo
+                              <ArrowUpRight className="h-3 w-3" />
+                            </Link>
+                          )}
+                          <Link
+                            href={`/work/${project.slug}`}
+                            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-fg/75 transition-colors hover:text-accent-soft"
+                          >
+                            Case study
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -247,7 +273,14 @@ export default function Work({ limit }: { limit?: number }) {
 
         {/* Home Page CTA */}
         {limit && filteredProjects.length > limit && (
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3 text-center">
+            <Link
+              href="/demos"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#34D399] via-[#5EEAD4] to-[#E8C98E] px-7 py-3.5 text-sm font-bold text-[#061210] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+            >
+              Try Interactive Live Demos
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
             <Link
               href="/work"
               className="group inline-flex items-center gap-2 rounded-full border border-champagne/30 bg-surface/60 px-7 py-3.5 text-sm font-semibold text-fg transition-all duration-200 hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-[#34D399] hover:to-[#E8C98E] hover:text-[#061210]"

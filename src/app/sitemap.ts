@@ -7,6 +7,10 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thea21.in";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "",
+    "/demos",
+    "/demos/savory",
+    "/demos/auracare",
+    "/demos/pulseos",
     "/services",
     "/work",
     "/pricing",
