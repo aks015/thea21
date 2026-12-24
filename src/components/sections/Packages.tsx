@@ -31,7 +31,7 @@ export default function Packages() {
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
 
   return (
-    <section id="pricing" className="relative px-6 py-24 md:py-32">
+    <section id="pricing" className="relative overflow-x-clip px-6 py-24 md:py-32">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.08] blur-[150px]" />
 
       <div className="relative z-10 mx-auto max-w-6xl">

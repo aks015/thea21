@@ -52,14 +52,30 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [savedToDb, setSavedToDb] = useState(false);
 
-  useEffect(
-    () =>
-      onContactPrefill((message) => {
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const est = params.get("estimate");
+      const typeParam = params.get("type");
+      const budgetParam = params.get("budget");
+      if (typeParam && projectTypes.includes(typeParam)) setProjectType(typeParam);
+      if (budgetParam && budgets.includes(budgetParam)) setBudget(budgetParam);
+      if (est) {
         setSubmitted(false);
-        setForm((f) => ({ ...f, message }));
-      }),
-    []
-  );
+        setForm((f) => ({ ...f, message: est }));
+      }
+    }
+    return onContactPrefill((message, opts) => {
+      setSubmitted(false);
+      if (opts?.projectType && projectTypes.includes(opts.projectType)) {
+        setProjectType(opts.projectType);
+      }
+      if (opts?.budget && budgets.includes(opts.budget)) {
+        setBudget(opts.budget);
+      }
+      setForm((f) => ({ ...f, message }));
+    });
+  }, []);
 
   const update =
     (key: keyof typeof emptyForm) =>

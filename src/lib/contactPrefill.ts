@@ -3,7 +3,12 @@
  * the contact form's message and scroll to it — without prop-drilling.
  */
 
-type Listener = (message: string) => void;
+export type PrefillOptions = {
+  projectType?: string;
+  budget?: string;
+};
+
+type Listener = (message: string, opts?: PrefillOptions) => void;
 
 let listener: Listener | null = null;
 
@@ -14,8 +19,8 @@ export function onContactPrefill(l: Listener): () => void {
   };
 }
 
-export function prefillContact(message: string): void {
-  listener?.(message);
+export function prefillContact(message: string, opts?: PrefillOptions): void {
+  listener?.(message, opts);
   if (typeof document !== "undefined") {
     document
       .getElementById("contact")

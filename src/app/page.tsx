@@ -15,6 +15,7 @@ import Process from "@/components/sections/Process";
 import WhyUs from "@/components/sections/WhyUs";
 import Promise from "@/components/sections/Promise";
 import Packages from "@/components/sections/Packages";
+import ProjectEstimator from "@/components/sections/ProjectEstimator";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
@@ -26,7 +27,7 @@ export default function Home() {
       <ScrollToTop />
       <WhatsAppFab />
       <Navbar />
-      <main className="relative">
+      <main className="relative overflow-x-clip">
         <Hero />
         <TechStack compact />
         <About />
@@ -50,12 +51,15 @@ export default function Home() {
           <Packages />
         </div>
         <div className="section-divider bg-surface/35">
-          <Testimonials />
+          <ProjectEstimator />
         </div>
         <div className="section-divider">
-          <FAQ />
+          <Testimonials />
         </div>
         <div className="section-divider bg-surface/35">
+          <FAQ />
+        </div>
+        <div className="section-divider">
           <Contact />
         </div>
       </main>

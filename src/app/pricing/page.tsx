@@ -3,6 +3,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Packages from "@/components/sections/Packages";
+import ProjectEstimator from "@/components/sections/ProjectEstimator";
 import FAQ from "@/components/sections/FAQ";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import ScrollToTop from "@/components/ui/ScrollToTop";
@@ -72,8 +73,11 @@ export default function PricingPage() {
       <ScrollProgress />
       <ScrollToTop />
       <Navbar />
-      <main className="relative pt-24">
-        <Packages />
+      <main className="relative overflow-x-clip pt-24">
+        <ProjectEstimator />
+        <div className="section-divider bg-surface/35">
+          <Packages />
+        </div>
         <FAQ />
       </main>
       <Footer />
